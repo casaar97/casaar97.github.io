@@ -256,11 +256,8 @@ section {
 
 .entry-company {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.45rem;
-    padding-top: 0.15rem;
-    text-align: center;
+    justify-content: center;
+    padding-top: 0.1rem;
 }
 
 .company-logo {
@@ -268,15 +265,6 @@ section {
     width: 34px;
     height: 34px;
     object-fit: contain;
-}
-
-.company-name {
-    font-size: 0.66rem;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
 }
 
 .entry-header {
@@ -462,13 +450,8 @@ footer p {
     }
 
     .company-logo {
-        width: 26px;
-        height: 26px;
-    }
-
-    .company-name {
-        font-size: 0.58rem;
-        letter-spacing: 0.04em;
+        width: 28px;
+        height: 28px;
     }
 
     .skill-row {
