@@ -264,11 +264,6 @@ section {
     object-fit: contain;
 }
 
-/* Wide wordmark-style marks get a wider box so they read at the same weight */
-.company-logo--wide {
-    width: 50px;
-}
-
 .entry-header {
     display: flex;
     justify-content: space-between;
@@ -454,10 +449,6 @@ footer p {
     .company-logo {
         width: 32px;
         height: 32px;
-    }
-
-    .company-logo--wide {
-        width: 40px;
     }
 
     .skill-row {
