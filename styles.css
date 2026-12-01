@@ -264,6 +264,10 @@ section {
     object-fit: contain;
 }
 
+.entry-role + .entry-role {
+    margin-top: 1.6rem;
+}
+
 .entry-header {
     display: flex;
     justify-content: space-between;
@@ -334,8 +338,17 @@ section {
 }
 
 .skill-row li {
+    display: inline-flex;
+    align-items: center;
     font-size: 0.95rem;
     color: #3d3d3d;
+}
+
+.issuer-logo {
+    height: 20px;
+    width: auto;
+    flex: none;
+    margin-right: 0.4rem;
 }
 
 .skill-row li::after {
