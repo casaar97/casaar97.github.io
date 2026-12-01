@@ -96,6 +96,39 @@ a:focus-visible {
     color: var(--accent);
 }
 
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+}
+
+.lang-switch a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.lang-switch a:hover {
+    color: var(--accent);
+}
+
+.lang-switch a[aria-current="true"] {
+    color: var(--fg);
+    font-weight: 500;
+}
+
+.lang-switch .sep {
+    color: var(--border);
+}
+
 /* ---------- Main layout ---------- */
 
 main {
