@@ -472,6 +472,11 @@ footer {
     height: 9.1px;
 }
 
+.social-links .icon-substack {
+    width: 10.5px;
+    height: 12px;
+}
+
 /* Icon-only link (X): the glyph is the label, so give it an equal tap target
    without changing the visual rhythm of the row. */
 .social-links a.icon-only {
