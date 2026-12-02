@@ -550,8 +550,16 @@ footer p {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 600px) {
-    .nav-links a:not(:last-child) {
+    /* GitHub / LinkedIn / Email all live in the footer, so the header keeps
+       only the brand, the language switch and the theme toggle. Hiding the
+       whole group (instead of all but the last link) leaves one line of room
+       for the brand at 320px. */
+    .nav-links {
         display: none;
+    }
+
+    .nav-brand {
+        white-space: nowrap;
     }
 
     .hero {
