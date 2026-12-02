@@ -163,6 +163,7 @@ section {
     font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 2rem;
+    text-wrap: balance;
 }
 
 .section-number {
@@ -191,6 +192,7 @@ section {
     letter-spacing: -0.03em;
     line-height: 1.1;
     margin: 0 0 1.25rem;
+    text-wrap: balance;
 }
 
 .accent {
