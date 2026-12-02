@@ -534,6 +534,7 @@ footer p {
     margin: -0.25rem;
     background: none;
     border: 0;
+    font: inherit;
     color: var(--muted);
     cursor: pointer;
     border-radius: 4px;
