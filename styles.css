@@ -136,6 +136,11 @@ a:focus-visible {
 }
 
 .lang-switch a {
+    display: inline-flex;
+    align-items: center;
+    /* 13px text still needs a 24px tap target (WCAG 2.2, 2.5.8). */
+    min-height: 24px;
+    padding: 0 0.15rem;
     color: var(--muted);
     text-decoration: none;
 }
@@ -181,6 +186,8 @@ section {
     font-family: var(--mono);
     font-size: var(--fs-meta);
     font-weight: 400;
+    /* Small mono text: undo the tracking pulled in from .section-title. */
+    letter-spacing: 0.02em;
     color: var(--accent-text);
 }
 
