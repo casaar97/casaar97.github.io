@@ -6,11 +6,25 @@
 :root {
     --bg: #ffffff;
     --fg: #111111;
+    --text: #3d3d3d;
     --muted: #6f6f6f;
     --accent: #ff5c00;
     --border: #e8e8e8;
+    --header-bg: rgba(255, 255, 255, 0.85);
+    --logo-bg: transparent;
     --max-width: 42rem;
     --mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --bg: #0f0f0f;
+    --fg: #f2f2f2;
+    --text: #c6c6c6;
+    --muted: #9a9a9a;
+    --border: #262626;
+    --header-bg: rgba(15, 15, 15, 0.85);
+    color-scheme: dark;
 }
 
 *,
@@ -61,7 +75,7 @@ a:focus-visible {
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: rgba(255, 255, 255, 0.85);
+    background-color: var(--header-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -260,7 +274,7 @@ section {
 /* ---------- About ---------- */
 
 .about-content p {
-    color: #3d3d3d;
+    color: var(--text);
     margin: 0 0 1.25rem;
     line-height: 1.75;
 }
@@ -351,7 +365,7 @@ section {
 
 .entry-description {
     font-size: 0.95rem;
-    color: #3d3d3d;
+    color: var(--text);
     line-height: 1.7;
     margin: 0;
 }
@@ -393,7 +407,7 @@ section {
     display: inline-flex;
     align-items: center;
     font-size: 0.95rem;
-    color: #3d3d3d;
+    color: var(--text);
 }
 
 .issuer-logo {
@@ -489,6 +503,48 @@ footer p {
     font-size: 0.8rem;
     color: var(--muted);
     margin: 0;
+}
+
+
+/* ---------- Theme toggle ---------- */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    margin: -0.25rem;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+}
+
+.theme-toggle svg {
+    display: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle[data-mode="system"] .icon-system,
+.theme-toggle[data-mode="light"] .icon-light,
+.theme-toggle[data-mode="dark"] .icon-dark {
+    display: block;
+}
+
+/* Marks that are dark ink on transparency flip to white on dark backgrounds */
+:root[data-theme="dark"] .logo-invert {
+    filter: brightness(0) invert(1);
 }
 
 /* ---------- Responsive ---------- */

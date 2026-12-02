@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="theme-color" content="#ffffff">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Carlos Sánchez Arribas — Data Software Engineer based in Madrid, Spain.">
     <link rel="canonical" href="https://casaar97.github.io/">
@@ -26,6 +27,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+            var mode = get("theme") || "system";
+            var dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            var root = document.documentElement;
+            root.setAttribute("data-theme", dark ? "dark" : "light");
+            root.setAttribute("data-theme-mode", mode);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#ffffff");
+        })();
+    </script>
     <link rel="stylesheet" href="styles.css">
     <link rel="alternate" hreflang="en" href="https://casaar97.github.io/">
     <link rel="alternate" hreflang="es" href="https://casaar97.github.io/es/">
@@ -80,6 +93,11 @@
                     <span class="sep">|</span>
                     <a href="/es/">ES</a>
                 </div>
+                <button class="theme-toggle" type="button" data-mode="system" aria-label="Theme: system" title="Theme: system">
+                    <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8"/></svg>
+                    <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+                    <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
             </div>
         </nav>
     </header>
@@ -149,7 +167,7 @@
                         </div>
                     </div>
                     <div class="entry-company">
-                        <a class="entry-logo-link" href="https://www.quantexa.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo" src="assets/logos/quantexa.png" alt="" width="34" height="34"></a>
+                        <a class="entry-logo-link" href="https://www.quantexa.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo logo-invert" src="assets/logos/quantexa.png" alt="" width="34" height="34"></a>
                     </div>
                 </article>
                 <article class="entry">
@@ -181,7 +199,7 @@
                         </div>
                     </div>
                     <div class="entry-company">
-                        <a class="entry-logo-link" href="https://www.theworkshop.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo" src="assets/logos/workshop-mark.svg" alt="" width="34" height="34"></a>
+                        <a class="entry-logo-link" href="https://www.theworkshop.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo logo-invert" src="assets/logos/workshop-mark.svg" alt="" width="34" height="34"></a>
                     </div>
                 </article>
                 <article class="entry">
@@ -269,7 +287,7 @@
                 <div class="skill-row">
                     <h3>Certifications</h3>
                     <ul>
-                        <li><img class="issuer-logo" src="assets/logos/aws.svg" alt="" height="20">AWS Solutions Architect — Associate</li>
+                        <li><img class="issuer-logo logo-invert" src="assets/logos/aws.svg" alt="" height="20">AWS Solutions Architect — Associate</li>
                         <li><img class="issuer-logo" src="assets/logos/nvidia.svg" alt="" height="20">NVIDIA DLI — Fundamentals of Deep Learning</li>
                     </ul>
                 </div>
@@ -307,6 +325,48 @@
         </div>
         <p>&copy; 2026 Carlos Sánchez Arribas</p>
     </footer>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.querySelector(".theme-toggle");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            var mq = window.matchMedia("(prefers-color-scheme: dark)");
+            var modes = ["system", "light", "dark"];
+            var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+            var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } };
+
+            function apply(mode) {
+                var dark = mode === "dark" || (mode === "system" && mq.matches);
+                root.setAttribute("data-theme", dark ? "dark" : "light");
+                root.setAttribute("data-theme-mode", mode);
+                if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#ffffff");
+                if (btn) {
+                    btn.setAttribute("data-mode", mode);
+                    btn.setAttribute("aria-label", "Theme: " + mode);
+                    btn.title = "Theme: " + mode;
+                }
+            }
+
+            var saved = get("theme") || "system";
+            if (modes.indexOf(saved) < 0) saved = "system";
+            apply(saved);
+
+            if (btn) {
+                btn.addEventListener("click", function () {
+                    var current = root.getAttribute("data-theme-mode") || "system";
+                    var next = modes[(modes.indexOf(current) + 1) % modes.length];
+                    set("theme", next);
+                    apply(next);
+                });
+            }
+
+            var onSystemChange = function () {
+                if ((root.getAttribute("data-theme-mode") || "system") === "system") apply("system");
+            };
+            if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+            else if (mq.addListener) mq.addListener(onSystemChange);
+        })();
+    </script>
 </body>
 
 </html>
