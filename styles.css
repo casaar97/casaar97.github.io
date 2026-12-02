@@ -97,7 +97,7 @@ a:focus-visible {
 }
 
 .nav-brand {
-    font-weight: 600;
+    font-weight: 500;
     font-size: var(--fs-sm);
     letter-spacing: -0.01em;
 }
@@ -194,7 +194,7 @@ section {
 
 .hero h1 {
     font-size: clamp(2.25rem, 6vw, 3.5rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.1;
     margin: 0 0 1.25rem;
@@ -339,7 +339,7 @@ section {
 
 .entry-header h3 {
     font-size: var(--fs-entry);
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.01em;
     margin: 0;
 }
@@ -395,7 +395,7 @@ section {
 
 .skill-row h3 {
     font-size: var(--fs-meta);
-    font-weight: 600;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--muted);
