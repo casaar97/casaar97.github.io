@@ -14,6 +14,12 @@
     --logo-bg: transparent;
     --max-width: 42rem;
     --mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    /* Six type steps: meta / small / body / entry / section / display. */
+    --fs-meta: 0.8125rem;
+    --fs-sm: 0.9375rem;
+    --fs-body: 1rem;
+    --fs-entry: 1.0625rem;
+    --fs-section: 1.35rem;
     color-scheme: light;
 }
 
@@ -92,7 +98,7 @@ a:focus-visible {
 
 .nav-brand {
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: var(--fs-sm);
     letter-spacing: -0.01em;
 }
 
@@ -102,7 +108,7 @@ a:focus-visible {
 }
 
 .nav-links a {
-    font-size: 0.85rem;
+    font-size: var(--fs-meta);
     color: var(--muted);
 }
 
@@ -121,8 +127,8 @@ a:focus-visible {
     align-items: center;
     gap: 0.45rem;
     font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
+    font-size: var(--fs-meta);
+    letter-spacing: 0.02em;
 }
 
 .lang-switch a {
@@ -159,7 +165,7 @@ section {
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
-    font-size: 1.35rem;
+    font-size: var(--fs-section);
     font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 2rem;
@@ -168,7 +174,7 @@ section {
 
 .section-number {
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: var(--fs-meta);
     font-weight: 400;
     color: var(--accent);
 }
@@ -181,7 +187,7 @@ section {
 
 .hero-eyebrow {
     font-family: var(--mono);
-    font-size: 0.85rem;
+    font-size: var(--fs-meta);
     color: var(--muted);
     margin: 0 0 1rem;
 }
@@ -200,7 +206,7 @@ section {
 }
 
 .hero-role {
-    font-size: 1.1rem;
+    font-size: var(--fs-entry);
     color: var(--muted);
     max-width: 34rem;
     margin: 0 0 2rem;
@@ -209,7 +215,7 @@ section {
 .cta-link {
     display: inline-block;
     font-weight: 500;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     color: var(--fg);
     border-bottom: 1px solid var(--fg);
     padding-bottom: 2px;
@@ -332,7 +338,7 @@ section {
 }
 
 .entry-header h3 {
-    font-size: 1.05rem;
+    font-size: var(--fs-entry);
     font-weight: 600;
     letter-spacing: -0.01em;
     margin: 0;
@@ -340,13 +346,13 @@ section {
 
 .date {
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: var(--fs-meta);
     color: var(--muted);
     white-space: nowrap;
 }
 
 .entry-subtitle {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--muted);
     margin: 0 0 0.5rem;
@@ -366,7 +372,7 @@ section {
 }
 
 .entry-description {
-    font-size: 0.95rem;
+    font-size: var(--fs-sm);
     color: var(--text);
     line-height: 1.7;
     margin: 0;
@@ -388,7 +394,7 @@ section {
 }
 
 .skill-row h3 {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -408,7 +414,7 @@ section {
 .skill-row li {
     display: inline-flex;
     align-items: center;
-    font-size: 0.95rem;
+    font-size: var(--fs-sm);
     color: var(--text);
 }
 
@@ -451,7 +457,7 @@ footer {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--fg);
     transition: color 0.15s ease;
@@ -502,7 +508,7 @@ footer {
 }
 
 footer p {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta);
     color: var(--muted);
     margin: 0;
 }
