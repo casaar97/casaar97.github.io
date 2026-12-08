@@ -64,7 +64,8 @@ The page copy is in Spanish. The quotes keep their original language, mostly Eng
 - CA-24: The page works with scripts turned off. All quotes and copy appear without scripts.
 - CA-25: The page loads no image.
 - CA-26: The page loads no font other than the brand font.
-- CA-27: The page makes no request to a host other than the site itself.
+- CA-27: The page makes no request to a host other than the site itself, except one: the Inter stylesheet from fonts.googleapis.com and its font files from fonts.gstatic.com, the same link that index.html uses.
+  Amended 2026-12-08: the whole site keeps one brand font, Inter, which every page loads from Google Fonts.
 - CA-28: The page loads no tracking script.
 
 ### Search and discovery
