@@ -1,7 +1,10 @@
 /* ============================================
-   Citas — Carlos Sánchez
-   Brand tokens come from the landing styles.css.
+   Quotes Page — Carlos Sánchez
+   Brand: white / black / signal orange #FF5C00
+   All values from docs/quotes/tokens.json.
    ============================================ */
+
+/* ---------- Theme tokens (light) ---------- */
 
 :root {
     --bg: #ffffff;
@@ -11,13 +14,11 @@
     --accent: #ff5c00;
     --accent-text: #cc4600;
     --border: #e8e8e8;
-    --max-width: 56rem;
-    --radius: 8px;
-    --focus: 2px;
-    --focus-offset: 3px;
-    --mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    --selection-text: #ffffff;
     color-scheme: light;
 }
+
+/* ---------- Theme tokens (dark via OS) ---------- */
 
 @media (prefers-color-scheme: dark) {
     :root {
@@ -31,18 +32,29 @@
     }
 }
 
+/* ---------- Reset ---------- */
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: auto;
+::selection {
+    background-color: var(--accent);
+    color: var(--selection-text);
 }
 
-body {
+body,
+figure,
+blockquote,
+p {
     margin: 0;
+}
+
+/* ---------- Base ---------- */
+
+body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background-color: var(--bg);
     color: var(--fg);
@@ -51,35 +63,17 @@ body {
     text-rendering: optimizeLegibility;
 }
 
-::selection {
-    background-color: var(--accent);
-    color: #ffffff;
-}
-
-a {
-    color: var(--fg);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-a:hover {
-    color: var(--accent-text);
-}
-
-a:focus-visible {
-    outline: var(--focus) solid var(--accent);
-    outline-offset: var(--focus-offset);
-    border-radius: 2px;
-}
-
 /* ---------- Header ---------- */
 
 .quotes-header {
+    background-color: var(--bg);
     border-bottom: 1px solid var(--border);
 }
 
+/* ---------- Nav ---------- */
+
 .quotes-nav {
-    max-width: var(--max-width);
+    max-width: 56rem;
     margin: 0 auto;
     padding: 1rem 1.5rem;
     display: flex;
@@ -88,29 +82,42 @@ a:focus-visible {
 }
 
 .back-link {
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--muted);
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .back-link:hover {
     color: var(--accent-text);
 }
 
+.back-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
 .quotes-badge {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-family: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--accent-text);
     border: 1px solid var(--accent);
     padding: 2px 8px;
     border-radius: 4px;
 }
 
+/* ---------- Hero ---------- */
+
 .quotes-hero {
-    max-width: var(--max-width);
+    max-width: 56rem;
     margin: 0 auto;
-    padding: 3rem 1.5rem 2.5rem;
+    padding: 2rem 1.5rem 1.5rem;
 }
 
 .quotes-hero h1 {
@@ -118,12 +125,14 @@ a:focus-visible {
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.03em;
+    color: var(--fg);
     margin: 0 0 0.5rem;
-    text-wrap: balance;
 }
 
 .quotes-subtitle {
-    font-size: 1rem;
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.65;
     color: var(--muted);
     margin: 0 0 1.25rem;
 }
@@ -133,7 +142,7 @@ a:focus-visible {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    font-family: var(--mono);
+    font-family: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
     font-size: 0.8125rem;
     font-weight: 400;
     letter-spacing: 0.02em;
@@ -145,15 +154,18 @@ a:focus-visible {
     height: 4px;
     border-radius: 50%;
     background-color: var(--accent);
+    flex-shrink: 0;
 }
 
-/* ---------- Grid ---------- */
+/* ---------- Main ---------- */
 
 .quotes-main {
-    max-width: var(--max-width);
+    max-width: 56rem;
     margin: 0 auto;
     padding: 2.5rem 1.5rem 3rem;
 }
+
+/* ---------- Quote Grid (mobile-first) ---------- */
 
 .quotes-grid {
     display: grid;
@@ -162,30 +174,17 @@ a:focus-visible {
     align-items: stretch;
 }
 
-@media (min-width: 600px) {
-    .quotes-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 1024px) {
-    .quotes-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-/* ---------- Card ---------- */
+/* ---------- Quote Card ---------- */
 
 .quote-card {
-    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    margin: 0;
-    padding: 1rem 1.25rem;
+    justify-content: space-between;
+    min-width: 0;
     background-color: var(--bg);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
     transition: border-color 0.2s ease;
 }
 
@@ -193,8 +192,14 @@ a:focus-visible {
     border-color: var(--accent);
 }
 
+/* ---------- Quote Text ---------- */
+
 .quote-text {
     margin: 0;
+}
+
+.quote-text p {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 1.0625rem;
     font-weight: 400;
     font-style: normal;
@@ -204,30 +209,29 @@ a:focus-visible {
     overflow-wrap: break-word;
 }
 
-.quote-text p {
-    margin: 0;
-}
+/* ---------- Attribution ---------- */
 
 .quote-attribution {
     margin-top: auto;
     padding-top: 0.75rem;
     border-top: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
 }
 
 .quote-author {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 0.8125rem;
     font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.08em;
+    font-style: normal;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
     color: var(--accent-text);
 }
 
 .quote-source {
-    font-family: var(--mono);
+    display: block;
+    margin-top: 0.25rem;
+    font-family: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
     font-size: 0.8125rem;
     font-weight: 400;
     font-style: normal;
@@ -236,31 +240,47 @@ a:focus-visible {
     overflow-wrap: break-word;
 }
 
-@media (min-width: 600px) {
-    .quote-card {
-        padding: 1.25rem 1.5rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .quote-card,
-    a {
-        transition: none;
-    }
-}
-
 /* ---------- Footer ---------- */
 
 .quotes-footer {
-    max-width: var(--max-width);
+    max-width: 56rem;
     margin: 0 auto;
     padding: 1.5rem;
     border-top: 1px solid var(--border);
     text-align: center;
-}
-
-.quotes-footer p {
-    margin: 0;
     font-size: 0.8125rem;
     color: var(--muted);
+}
+
+/* ---------- Tablet: 2 columns (>=600px) ---------- */
+
+@media (min-width: 600px) {
+    .quotes-hero {
+        padding: 3rem 1.5rem 2.5rem;
+    }
+
+    .quote-card {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .quotes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Desktop: 3 columns (>=1024px) ---------- */
+
+@media (min-width: 1024px) {
+    .quotes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .quote-card,
+    .back-link {
+        transition: none;
+    }
 }
