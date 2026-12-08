@@ -43,3 +43,21 @@
 | CA-28 | PASS | 0 script elements and 0 script network requests. | Inspect the document and captured requests for scripts or tracking resources. |
 | CA-29 | PASS | Title: “Citas — Carlos Sánchez”. Description: “Citas sobre oficio, ingeniería y trabajo, en su idioma original.” | Read the rendered document title and description metadata. |
 | CA-30 | PASS | `sitemap.xml` contains `<loc>https://casaar97.github.io/quotes/</loc>` at line 19. | Search the sitemap for the canonical quotes URL. |
+
+## Addendum 2026-12-08: owner content change
+
+The owner replaced the quote list and removed the subtitle and the stats row. Re-measured
+with Playwright and Chromium:
+
+- 8 cards. Rows: 3/3/2 at 1024 px and 1920 px; 2/2/2/2 at 600 px and 800 px; 1 per row at
+  320 px and 599 px.
+- Equal height inside every multi-card row.
+- No horizontal overflow at 320, 599, 600, 800, 1023 (checked before the change), 1024,
+  1280 and 1920 px.
+- Quote text 17 px, author 13 px.
+- One `h1`, text "Quotes". No subtitle. No stats row.
+- 0 script elements, 0 images. Requests: the site, fonts.googleapis.com and fonts.gstatic.com.
+- Focus ring 2 px solid on the back link. Reduced motion leaves no transition.
+
+Superseded by the owner decision: CA-1 (9 cards), CA-13 (Spanish h1), CA-14 (subtitle),
+CA-15 (stats row). CA-18 now allows the English `h1` "Quotes".

@@ -92,3 +92,16 @@ These questions block the content only. The layout can ship without them.
 
 1. Which nine quotes does the owner want on the page?
 2. Which language does the page copy use? The brief says Spanish. Does the owner confirm it?
+
+## Owner decisions after the release (2026-12-08)
+
+The owner changed the content and simplified the hero after the first release. These
+decisions supersede the criteria listed here.
+
+- The page shows 8 quotes, in Spanish, with the texts the owner gave. Supersedes CA-1 and CA-4.
+- The hero shows only the `h1` "Quotes". It has no subtitle and no stats row. Supersedes
+  CA-14 and CA-15.
+- The `h1` is "Quotes", not Spanish. This supersedes CA-13.
+- The only English copy is the `h1` and the quote, author and source text. Supersedes CA-18.
+- Two quotes have no verifiable author and show "Anónimo". One quote is an adaptation of a
+  Miguel de Unamuno sentence.

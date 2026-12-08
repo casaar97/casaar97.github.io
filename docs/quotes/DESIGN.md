@@ -12,7 +12,7 @@ This document sets the visual rules, layout, component inventory and states for 
   - **Focus and reduced motion:** Keyboard focus ring (`size.focusWidth` solid `accent`, `size.focusOffset` offset, `radius.focus`) and transition reset under `prefers-reduced-motion: reduce`.
 - **`gym/` and `dieta/` (Layout References Only):**
   - `56rem` container max-width (`size.maxWidth`) and `1.5rem` horizontal page padding (`space.pageX`).
-  - Header with top nav (`← casaar97` back-link on the left, bordered uppercase badge `CITAS` on the right) and hero block (`h1`, Spanish subtitle, stats row with a `4px` orange dot divider).
+  - Header with top nav (`← casaar97` back-link on the left, bordered uppercase badge `CITAS` on the right) and a hero block with the `h1` only. The owner removed the subtitle and the stats row on 2026-12-08.
   - Three-column card grid (`.tips-grid`) with `1rem` gap (`space.gridGap`), `8px` card radius (`radius.card`), and responsive card padding (`1.25rem 1.5rem` on desktop, `1rem 1.25rem` below `600px`).
 
 ## 2. Theme Strategy (OS Theme via CSS Only, No JavaScript)
@@ -30,10 +30,8 @@ The page uses a single centered column (`size.maxWidth`: `56rem`) with `1.5rem` 
      - Badge (`CITAS`): `font.family.mono`, `font.size.meta` (`0.8125rem`), `font.weight.medium` (`500`), uppercase, `letterSpacing.label` (`0.08em`), color `accentText`, `1px solid` `accent` border, padding `2px 8px` (`space.badgeY`, `space.badgeX`), radius `4px` (`radius.badge`).
    - **Hero (`<div>`):** Max-width `56rem`, padding `3rem 1.5rem 2.5rem` on desktop (`space.heroTopDesktop`, `space.pageX`, `space.heroBottomDesktop`) and `2rem 1.5rem 1.5rem` below `600px` (`space.heroTopMobile`, `space.pageX`, `space.heroBottomMobile`).
      - `h1`: `font.size.display` (`clamp(2.25rem, 6vw, 3.5rem)`), `font.weight.semibold` (`600`), `lineHeight.display` (`1.1`), `letterSpacing.display` (`-0.03em`), color `fg`, bottom margin `0.5rem` (`space.h1Bottom`).
-     - Subtitle: `font.size.entry` (`1.0625rem`), `font.weight.regular` (`400`), `lineHeight.body` (`1.65`), color `muted`, bottom margin `1.25rem` (`space.subtitleBottom`).
-     - Stats row: flex row with `0.75rem` gap (`space.statsGap`), `font.family.mono`, `font.size.meta` (`0.8125rem`), `font.weight.regular` (`400`), `letterSpacing.mono` (`0.02em`), color `muted`, separated by a `4px` (`size.statDivider`) circle (`radius.pill`) in `accent`.
 2. **Main (`<main>`):** Max-width `56rem`, centered, padding `2.5rem 1.5rem 3rem` (`space.mainTop`, `space.pageX`, `space.mainBottom`).
-   - **Quote Grid:** CSS Grid container holding the 9 quote cards.
+   - **Quote Grid:** CSS Grid container holding the 8 quote cards.
    - **Desktop (`>= 1024px`, `grid.breakpointDesktop`):** 3 equal columns (`repeat(3, minmax(0, 1fr))`), gap `1rem` (`space.gridGap`).
    - **Tablet (`600px` to `1023px`, `grid.breakpointTablet`):** 2 equal columns (`repeat(2, minmax(0, 1fr))`), gap `1rem` (`space.gridGap`).
    - **Mobile (`< 600px`):** 1 column (`minmax(0, 1fr)`), gap `1rem` (`space.gridGap`).
@@ -45,7 +43,7 @@ The page uses a single centered column (`size.maxWidth`: `56rem`) with `1.5rem` 
 Do not add components outside this list:
 
 1. **Top Navigation:** Back link (`← casaar97`) and Spanish page badge (`CITAS`).
-2. **Hero Header:** Spanish page title (`h1`), Spanish subtitle and stats row (`9 citas` + dot divider + Spanish theme summary).
+2. **Hero Header:** the `h1` "Quotes". No subtitle and no stats row.
 3. **Quote Card:** Semantic `<figure>` containing `<blockquote>` and `<figcaption>`.
 4. **Page Footer:** Spanish footer note.
 
