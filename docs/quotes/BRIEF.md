@@ -26,10 +26,19 @@ three cards. Gym and Diet are the two existing pages of the same kind.
 
 ## Brand
 
-- Orange `#ff5c00`. Text `#111111`. Muted text `#6f6f6f`. Border `#e8e8e8`.
-- Surface `#ffffff`, background `#fafafa`.
+The main page `styles.css` is the brand source of truth. The whole site must look like
+one brand. The owner confirmed this on 2026-12-08.
+
+- Read the `:root` and `:root[data-theme="dark"]` blocks in `styles.css`. Use those colors.
+- Background `#ffffff`, text `#3d3d3d`, foreground `#111111`, muted `#6f6f6f`.
+- Accent `#ff5c00`. Small accent text uses `--accent-text` (`#cc4600` in light, `#ff5c00`
+  in dark). Border `#e8e8e8`.
+- Dark palette: background `#0f0f0f`, foreground `#f2f2f2`, text `#c6c6c6`,
+  muted `#9a9a9a`, border `#262626`.
 - Font Inter, weights 400, 500, 600 (max 800 only if a rule needs it).
 - Radius 8px. One accent per page, used with intent.
+- The grid needs more width than the 42rem landing column. Use 56rem, as Gym and Diet do.
+- Gym and Diet are layout references only. They keep their own palette for now.
 
 ## Layout of the cards
 
