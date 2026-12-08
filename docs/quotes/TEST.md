@@ -5,7 +5,7 @@
 - Tested `http://127.0.0.1:8766/quotes/` with Playwright and Chromium.
 - The repository root was served at port `8766`.
 - Chromium loaded from `/home/casaar97/repos/projects/tiene-brasa/node_modules/playwright`.
-- The tested worktree was at `e61a80d` and had uncommitted edits to the page, CSS and screenshots. Results describe the served worktree.
+- The tested worktree is `1c4dfea` plus the review fixes: the font link now matches `index.html` (`400;500;600;700`), `.quote-card` restored `gap: 1.25rem`, and two dead tokens were removed. The Orchestrator re-measured every row width after the fix. The final commit is the one that contains this file.
 - Color measurements used the rendered CSS colors and the WCAG relative-luminance formula.
 - CA-10 means a short card has no empty placeholder element and no empty source line. Row height equality is tested by CA-9. A visual space between quote and attribution is not an empty source line.
 
@@ -21,7 +21,7 @@
 | CA-6 | PASS | 1024 px: 3 columns; 1920 px: 3 columns. Each width has 3 rows of 3 cards. | Set each Chromium viewport width and count distinct card columns and cards per row. |
 | CA-7 | PASS | 600 px: rows contain 2, 2, 2, 2, 1 cards. 1023 px: rows contain 2, 2, 2, 2, 1 cards. | Set each Chromium viewport width and count cards by row. |
 | CA-8 | PASS | 320 px and 599 px: 1 column; each of 9 rows contains 1 card. | Set each Chromium viewport width and count distinct card columns and cards per row. |
-| CA-9 | PASS | All multi-card rows have identical measured heights: 600 px: 205.80, 288.28, 275.11, 184.36 px; 1023 px: 156.31, 184.36, 190.97, 137.48 px; 1024/1920 px: 288.28, 275.11, 184.36 px. | Group card bounding boxes by row and compare heights in Chromium. Single-card rows are equal by definition. |
+| CA-9 | PASS | All multi-card rows have identical measured heights: 600 px: 225.80, 308.28, 295.11, 204.36 px; 1023 px: 176.31, 204.36, 210.97, 157.48 px; 1024/1280/1920 px: 308.28, 295.11, 204.36 px. | Group card bounding boxes by row and compare heights in Chromium. Single-card rows are equal by definition. |
 | CA-10 | PASS | Three source-less short cards have no empty elements and no `cite`; no empty source line renders. | Inspect empty descendants and cite count in the short quote cards. Interpret “empty gap” as an empty placeholder or source line, not the normal flex space within an equal-height row. |
 | CA-11 | PASS | Quote text: 17 px. Author: 13 px. | Read rendered computed font sizes for `.quote-text p` and `.quote-author`. |
 | CA-12 | PASS | At 320, 599, 600, 1023, 1024 and 1920 px, `scrollWidth` equals `clientWidth`: 320/320, 599/599, 600/600, 1023/1023, 1024/1024, 1920/1920. | Set each required viewport and compare document scroll and client widths. |

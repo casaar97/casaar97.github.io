@@ -8,7 +8,7 @@ This document sets the visual rules, layout, component inventory and states for 
   - **Light palette (`:root`, `color.light`):** background `#ffffff` (`bg`), foreground `#111111` (`fg`), text `#3d3d3d` (`text`), muted `#6f6f6f` (`muted`), accent `#ff5c00` (`accent`), accessible small accent text `#cc4600` (`accentText`, 4.7:1 on `#ffffff`), border `#e8e8e8` (`border`), header background `rgba(255, 255, 255, 0.85)` (`headerBg`), selection text `#ffffff` (`selectionText`).
   - **Dark palette (`:root[data-theme="dark"]` / `@media (prefers-color-scheme: dark)`, `color.dark`):** background `#0f0f0f` (`bg`), foreground `#f2f2f2` (`fg`), text `#c6c6c6` (`text`), muted `#9a9a9a` (`muted`), accent `#ff5c00` (`accent`), small accent text `#ff5c00` (`accentText`, 6.2:1 on `#0f0f0f`), border `#262626` (`border`), header background `rgba(15, 15, 15, 0.85)` (`headerBg`), selection text `#ffffff` (`selectionText`).
   - **Six-step type scale (`font.size`):** `meta` (`0.8125rem`), `sm` (`0.9375rem`), `body` (`1rem`), `entry` (`1.0625rem`), `section` (`1.35rem`), `display` (`clamp(2.25rem, 6vw, 3.5rem)`).
-  - **Font families and weights (`font.family`, `font.weight`):** Inter (`sans`) Loaded from Google Fonts (`wght@400;500;600` per `SPEC.md` CA-27) and monospace (`mono`). Weights are strictly `400` (`regular`), `500` (`medium`), and `600` (`semibold`).
+  - **Font families and weights (`font.family`, `font.weight`):** Inter (`sans`) loaded from Google Fonts with the same link as `index.html` (`wght@400;500;600;700`, per `SPEC.md` CA-27) and monospace (`mono`). The CSS uses only `400` (`regular`), `500` (`medium`) and `600` (`semibold`).
   - **Focus and reduced motion:** Keyboard focus ring (`size.focusWidth` solid `accent`, `size.focusOffset` offset, `radius.focus`) and transition reset under `prefers-reduced-motion: reduce`.
 - **`gym/` and `dieta/` (Layout References Only):**
   - `56rem` container max-width (`size.maxWidth`) and `1.5rem` horizontal page padding (`space.pageX`).
@@ -47,7 +47,7 @@ Do not add components outside this list:
 1. **Top Navigation:** Back link (`← casaar97`) and Spanish page badge (`CITAS`).
 2. **Hero Header:** Spanish page title (`h1`), Spanish subtitle and stats row (`9 citas` + dot divider + Spanish theme summary).
 3. **Quote Card:** Semantic `<figure>` containing `<blockquote>` and `<figcaption>`.
-4. **Page Footer:** Spanish footer note and link back to `/`.
+4. **Page Footer:** Spanish footer note.
 
 ## 5. Quote Card Anatomy and Hierarchy
 
@@ -96,8 +96,7 @@ Each card is a `<figure>` flex column (`display: flex; flex-direction: column; j
    - Background stays `bg`. No card lift, no transform, no drop shadow.
    - When `prefers-reduced-motion: reduce` is active, `transition: none` applies.
 3. **Focus-visible:**
-   - Navigation and footer links (`back-link`, footer link) show a `2px solid` `accent` (`#ff5c00`) outline with `3px` offset (`size.focusWidth`, `size.focusOffset`, `radius.focus`) on `:focus-visible`, and text color changes to `accentText` on hover.
-   - If a card receives focus (`:focus-visible`), it uses the same `2px solid` `accent` outline with `3px` offset and border color `accent`.
+   - The navigation back link shows a `2px solid` `accent` (`#ff5c00`) outline with `3px` offset (`size.focusWidth`, `size.focusOffset`, `radius.focus`) on `:focus-visible`, and its color changes to `accentText` on hover. It is the only focusable element on the page.
 4. **Long Quote:**
    - The card expands vertically with the text; `<blockquote>` never truncates, never uses `line-clamp`, and never scrolls internally.
    - Sibling cards in the same grid row stretch to match the tallest card's height (`align-items: stretch`).

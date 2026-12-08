@@ -180,14 +180,14 @@ the file; this is the contract.
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FF5C00'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="quotes.css">
 </head>
 ```
 
-The icon, the font links and the stylesheet link copy `gym/index.html`. The font weights
-match the Gym and Diet pages. The page sends no request other than to the site itself and
-to the font host, as CA-27 asks.
+The icon, the font links and the stylesheet link copy `index.html`. The page loads the
+same Inter weights as the landing page, and its CSS uses only 400, 500 and 600. The page
+sends no request other than to the site itself and to the font host, as CA-27 asks.
 
 ## Discoverability note
 
