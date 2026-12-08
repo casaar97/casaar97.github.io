@@ -47,7 +47,7 @@ The page copy is in Spanish. The quotes keep their original language, mostly Eng
 - CA-13: The page has exactly one first-level heading. Its text is in Spanish.
 - CA-14: The page shows a subtitle in Spanish below the heading.
 - CA-15: The page shows a stats row. The stats row shows the number of quotes, as a number.
-- CA-16: The page has a back link with the text "← casaar97". The link points to the home page.
+- CA-16: The page has a back link with the text "← página principal". The link points to the home page.
 - CA-17: The page shows a badge in the navigation area.
 - CA-18: All page copy, except the quotes, is in Spanish. No English text appears outside the quotes and the author and source names.
 
@@ -99,9 +99,9 @@ The owner changed the content and simplified the hero after the first release. T
 decisions supersede the criteria listed here.
 
 - The page shows 8 quotes, in Spanish, with the texts the owner gave. Supersedes CA-1 and CA-4.
-- The hero shows only the `h1` "Quotes". It has no subtitle and no stats row. Supersedes
+- The hero shows only the `h1` "Citas". It has no subtitle and no stats row. Supersedes
   CA-14 and CA-15.
-- The `h1` is "Quotes", not Spanish. This supersedes CA-13.
-- The only English copy is the `h1` and the quote, author and source text. Supersedes CA-18.
+- The `h1` is "Citas". The owner tried "Quotes" and reverted it the same day. CA-13 holds.
+- The page copy is Spanish. The quotes, authors and sources are in their own language. CA-18 holds.
 - Two quotes have no verifiable author and show "Anónimo". One quote is an adaptation of a
   Miguel de Unamuno sentence.

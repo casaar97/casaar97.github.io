@@ -55,9 +55,9 @@ with Playwright and Chromium:
 - No horizontal overflow at 320, 599, 600, 800, 1023 (checked before the change), 1024,
   1280 and 1920 px.
 - Quote text 17 px, author 13 px.
-- One `h1`, text "Quotes". No subtitle. No stats row.
+- One `h1`, text "Citas". No subtitle. No stats row.
 - 0 script elements, 0 images. Requests: the site, fonts.googleapis.com and fonts.gstatic.com.
 - Focus ring 2 px solid on the back link. Reduced motion leaves no transition.
 
 Superseded by the owner decision: CA-1 (9 cards), CA-13 (Spanish h1), CA-14 (subtitle),
-CA-15 (stats row). CA-18 now allows the English `h1` "Quotes".
+CA-15 (stats row). CA-18 holds again: the `h1` is "Citas".
