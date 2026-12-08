@@ -36,7 +36,7 @@
 | CA-21 | PASS | The page's only link receives a solid 2 px `rgb(255, 92, 0)` outline with a 3 px offset on focus. | Press Tab in Chromium and inspect the focused link's computed outline. |
 | CA-22 | PASS | Tab reaches the only focusable control, “← casaar97”, in reading order. | Press Tab from page load and inspect the active element and all tabbable elements. |
 | CA-23 | PASS | With reduced motion enabled, link and card transition duration is `0s`; no animation is active. | Emulate `prefers-reduced-motion: reduce` and inspect computed transitions and animations. |
-| CA-24 | PASS | With JavaScript disabled, all 9 quote cards render. The page has 0 script elements. | Open the page in a JavaScript-disabled Playwright context and count cards. |
+| CA-24 | PASS | With JavaScript disabled, all 9 quote cards render; the heading, subtitle and “9 citas” stats also appear. The page has 0 script elements. | Open the page in a JavaScript-disabled Playwright context and inspect cards and page copy. |
 | CA-25 | PASS | 0 image elements and 0 network requests of type `image`. | Inspect image elements and captured browser network requests. |
 | CA-26 | PASS | The only fetched font family is Inter; the browser requests its stylesheet and one Inter WOFF2 file. | Capture requests and inspect the fetched font resource URLs. |
 | CA-27 | PASS | Requested hosts: `127.0.0.1:8766` (document and CSS), `fonts.googleapis.com` (Inter stylesheet), `fonts.gstatic.com` (Inter WOFF2). No other host requested. | Capture every Chromium request and group URLs by host. |
