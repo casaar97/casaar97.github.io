@@ -100,7 +100,7 @@ Use mobile-first media queries. The lower bound is inclusive in each rule.
 | 600 px through 1023 px | `@media (min-width: 600px)` | `repeat(2, minmax(0, 1fr))` |
 | 1024 px and above | `@media (min-width: 1024px)` | `repeat(3, minmax(0, 1fr))` |
 
-The grid uses `display: grid`, a `1.25rem` gap and `align-items: stretch`. The main container uses
+The grid uses `display: grid`, the gap from `tokens.json` and `align-items: stretch`. The main container uses
 the same `56rem` maximum width and horizontal padding pattern as Gym and Diet. Let the stats row
 wrap on narrow screens.
 
@@ -120,19 +120,10 @@ element or empty source line. Every card keeps `height: auto`. Grid stretch supp
 
 ### Type scale
 
-| Element | Size | Line height | Weight | Color role |
-|---|---:|---:|---:|---|
-| Hero `h1` | `2.25rem` | `1.2` | `600` | Primary |
-| Quote paragraph | `1.125rem` | `1.6` | `400` | Primary |
-| Subtitle | `1rem` | `1.6` | `400` | Muted |
-| Author | `0.875rem` | `1.5` | `600` | Primary |
-| Stats and back link | `0.85rem` | `1.5` | `500` | Primary or muted |
-| Source | `0.8rem` | `1.5` | `400` | Muted |
-| Navigation badge | `0.7rem` | `1.4` | `600` | Accent |
-
-The quote paragraph must remain larger than the author at every viewport. Use locally available
-Inter, followed by system sans-serif fallbacks. Do not download a font. Use the brand surface,
-background, text, muted and border tokens to meet the contrast criteria.
+The values live in `docs/quotes/DESIGN.md` and `docs/quotes/tokens.json`. This plan fixes only
+two rules: the quote paragraph stays larger than the author at every viewport, and the colors
+come from the brand tokens. Load Inter with the same Google Fonts links as `index.html`, as
+CA-27 now permits.
 
 ### Interaction and motion
 
@@ -141,16 +132,8 @@ without a visible replacement. Keep the home link in normal reading order. Add n
 transition or smooth scrolling. If a later design adds motion, a `prefers-reduced-motion: reduce`
 rule must remove it before release.
 
-Do not add image URLs, tracking resources, script tags, stylesheet imports or off-site asset links.
-In particular, omit Google Fonts and its preconnect links.
-
-## The decision a builder can miss
-
-**Do not copy the Google Fonts links from Gym, Diet or the current metadata example in
-`docs/quotes/SEO.md`.** They conflict with CA-27, which permits requests only to the site itself.
-The specification takes precedence. Declare Inter in the CSS font stack without a web-font request.
-The Backend ticket must update the SEO example. Do not change the existing Gym or Diet pages.
-
+Do not add image URLs, tracking resources, script tags or off-site asset links, except the
+Inter links from `index.html` that CA-27 permits.
 ## Ticket graph
 
 ```text
@@ -185,8 +168,8 @@ role. It does not expand the release scope.
 ### T-4 — SEO and discovery alignment
 
 - **Deliverable:** Updated SEO contract and one retained sitemap entry for `/quotes/`. Verify the
-  canonical metadata in the page. Remove the external-font example from the SEO contract. Do not
-  duplicate the sitemap entry that already exists.
+  canonical metadata in the page. Confirm that the page loads Inter with the same links as
+  `index.html`. Do not duplicate the sitemap entry that already exists.
 - **Files:** `docs/quotes/SEO.md`, `sitemap.xml`.
 - **Dependencies:** T-2.
 - **Covers:** CA-27, CA-29 and CA-30.
