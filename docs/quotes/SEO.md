@@ -14,8 +14,11 @@ Source: `docs/quotes/BRIEF.md` and `docs/quotes/SPEC.md`.
 - Each page is a folder with an `index.html` and its own CSS file. The server resolves the
   folder to `index.html`. The new page is `quotes/`, so the live URL is
   `https://casaar97.github.io/quotes/`.
-- The live response for a page folder is `HTTP/2 200` with `server: GitHub.com`. There is
+- A published page folder answers `HTTP/2 200` with `server: GitHub.com`. There is
   no redirect layer and no rewrite layer. The URL with the trailing slash is the real URL.
+- The URL `https://casaar97.github.io/quotes/` answers `HTTP/2 404` today. The page does
+  not exist on `main` yet. The 404 ends when `quotes/index.html` merges. It is the
+  expected state before the merge, not a routing fault.
 - The pages use a relative stylesheet link (`gym.css`, `dieta.css`). The new page uses
   `quotes.css` in the same way. No absolute path is needed.
 
