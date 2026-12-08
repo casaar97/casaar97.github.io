@@ -1,0 +1,266 @@
+/* ============================================
+   Citas — Carlos Sánchez
+   Brand tokens come from the landing styles.css.
+   ============================================ */
+
+:root {
+    --bg: #ffffff;
+    --fg: #111111;
+    --text: #3d3d3d;
+    --muted: #6f6f6f;
+    --accent: #ff5c00;
+    --accent-text: #cc4600;
+    --border: #e8e8e8;
+    --max-width: 56rem;
+    --radius: 8px;
+    --focus: 2px;
+    --focus-offset: 3px;
+    --mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0f0f0f;
+        --fg: #f2f2f2;
+        --text: #c6c6c6;
+        --muted: #9a9a9a;
+        --accent-text: #ff5c00;
+        --border: #262626;
+        color-scheme: dark;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+a {
+    color: var(--fg);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent-text);
+}
+
+a:focus-visible {
+    outline: var(--focus) solid var(--accent);
+    outline-offset: var(--focus-offset);
+    border-radius: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.quotes-header {
+    border-bottom: 1px solid var(--border);
+}
+
+.quotes-nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.back-link:hover {
+    color: var(--accent-text);
+}
+
+.quotes-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--accent-text);
+    border: 1px solid var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.quotes-hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3rem 1.5rem 2.5rem;
+}
+
+.quotes-hero h1 {
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.5rem;
+    text-wrap: balance;
+}
+
+.quotes-subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+}
+
+.stat-divider {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--accent);
+}
+
+/* ---------- Grid ---------- */
+
+.quotes-main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 3rem;
+}
+
+.quotes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+}
+
+@media (min-width: 600px) {
+    .quotes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .quotes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Card ---------- */
+
+.quote-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease;
+}
+
+.quote-card:hover {
+    border-color: var(--accent);
+}
+
+.quote-text {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    overflow-wrap: break-word;
+}
+
+.quote-text p {
+    margin: 0;
+}
+
+.quote-attribution {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.quote-author {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+}
+
+.quote-source {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    overflow-wrap: break-word;
+}
+
+@media (min-width: 600px) {
+    .quote-card {
+        padding: 1.25rem 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quote-card,
+    a {
+        transition: none;
+    }
+}
+
+/* ---------- Footer ---------- */
+
+.quotes-footer {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.quotes-footer p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--muted);
+}

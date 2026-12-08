@@ -100,9 +100,9 @@ Use mobile-first media queries. The lower bound is inclusive in each rule.
 | 600 px through 1023 px | `@media (min-width: 600px)` | `repeat(2, minmax(0, 1fr))` |
 | 1024 px and above | `@media (min-width: 1024px)` | `repeat(3, minmax(0, 1fr))` |
 
-The grid uses `display: grid`, the gap from `tokens.json` and `align-items: stretch`. The main container uses
-the same `56rem` maximum width and horizontal padding pattern as Gym and Diet. Let the stats row
-wrap on narrow screens.
+The grid uses `display: grid` and `align-items: stretch`. T-1 defines the gap, container width and
+horizontal padding in `docs/quotes/DESIGN.md` and `docs/quotes/tokens.json`. Let the stats row wrap
+on narrow screens.
 
 Use `minmax(0, 1fr)` in every column rule. Set `min-width: 0` on cards. Allow long words and source
 names to wrap. These rules prevent a card from forcing horizontal overflow from 320 px through
@@ -118,22 +118,22 @@ Each card uses flex layout with a column direction. The blockquote grows to fill
 space. The figcaption follows at the bottom with a normal top margin. A short quote needs no filler
 element or empty source line. Every card keeps `height: auto`. Grid stretch supplies the row height.
 
-### Type scale
+### Typography and font loading
 
-The values live in `docs/quotes/DESIGN.md` and `docs/quotes/tokens.json`. This plan fixes only
-two rules: the quote paragraph stays larger than the author at every viewport, and the colors
-come from the brand tokens. Load Inter with the same Google Fonts links as `index.html`, as
-CA-27 now permits.
+T-1 defines all type sizes and weights in `docs/quotes/DESIGN.md` and `docs/quotes/tokens.json`.
+Copy the two preconnect links and the Inter stylesheet link from `index.html` lines 27–29 verbatim
+into `quotes/index.html`. CA-27 permits these Google Fonts requests.
 
 ### Interaction and motion
 
-Use a visible `2px` accent outline with offset on `:focus-visible`. Never remove the browser outline
-without a visible replacement. Keep the home link in normal reading order. Add no animation,
-transition or smooth scrolling. If a later design adds motion, a `prefers-reduced-motion: reduce`
-rule must remove it before release.
+T-1 defines the visible focus outline in `docs/quotes/DESIGN.md` and `docs/quotes/tokens.json`.
+Never remove the browser outline without a visible replacement on `:focus-visible`. Keep the home
+link in normal reading order. Add no animation, transition or smooth scrolling. If a later design
+adds motion, a `prefers-reduced-motion: reduce` rule must remove it before release.
 
-Do not add image URLs, tracking resources, script tags or off-site asset links, except the
-Inter links from `index.html` that CA-27 permits.
+Do not add image URLs, tracking resources, script tags or off-site asset links, except the two
+preconnect links and the Inter stylesheet link from `index.html` that CA-27 permits.
+
 ## Ticket graph
 
 ```text
@@ -146,7 +146,8 @@ role. It does not expand the release scope.
 
 ### T-1 — Design contract
 
-- **Deliverable:** Visual decisions and tokens for the grid, cards, type, contrast and focus states.
+- **Deliverable:** Visual decisions and tokens for type sizes and weights, grid gap, card radius,
+  container width, padding, contrast and focus states.
 - **Files:** `docs/quotes/DESIGN.md`, `docs/quotes/tokens.json`.
 - **Dependencies:** None. Use this approved plan and the brief.
 - **Covers:** Design decisions for CA-6 through CA-12, CA-19 through CA-21, CA-23 and CA-26.
