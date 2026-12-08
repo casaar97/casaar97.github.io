@@ -36,6 +36,8 @@ one brand. The owner confirmed this on 2026-12-08.
 - Dark palette: background `#0f0f0f`, foreground `#f2f2f2`, text `#c6c6c6`,
   muted `#9a9a9a`, border `#262626`.
 - Font Inter, weights 400, 500, 600 (max 800 only if a rule needs it).
+- The font loads from Google Fonts with the same `<link>` as `index.html` (lines 29-30).
+  That request is the only external request the page makes. Every page of the site does it.
 - Radius 8px. One accent per page, used with intent.
 - The grid needs more width than the 42rem landing column. Use 56rem, as Gym and Diet do.
 - Gym and Diet are layout references only. They keep their own palette for now.
