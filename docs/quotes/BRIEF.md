@@ -30,8 +30,8 @@ The main page `styles.css` is the brand source of truth. The whole site must loo
 one brand. The owner confirmed this on 2026-12-08.
 
 - Read the `:root` and `:root[data-theme="dark"]` blocks in `styles.css`. Use those colors.
-- Background `#ffffff`, text `#3d3d3d`, foreground `#111111`, muted `#6f6f6f`.
-- Accent `#ff5c00`. Small accent text uses `--accent-text` (`#cc4600` in light, `#ff5c00`
+- Background `#f7f5f2`, text `#3d3d3d`, foreground `#111111`, muted `#6f6f6f`.
+- Accent `#5a3025`. Small accent text uses `--accent-text` (`#5a3025` in light, `#d7a18d`
   in dark). Border `#e8e8e8`.
 - Dark palette: background `#0f0f0f`, foreground `#f2f2f2`, text `#c6c6c6`,
   muted `#9a9a9a`, border `#262626`.
