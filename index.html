@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f7f5f2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Carlos Sánchez Arribas — Data Software Engineer based in Madrid, Spain.">
     <link rel="canonical" href="https://casaar97.github.io/">
@@ -23,7 +23,7 @@
     <meta name="twitter:description" content="Data Software Engineer in Madrid. Building robust data pipelines and the platforms around them.">
     <meta name="twitter:image" content="https://casaar97.github.io/og.png">
     <title>Carlos Sánchez Arribas — Data Software Engineer</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FF5C00'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235a3025'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
             root.setAttribute("data-theme", dark ? "dark" : "light");
             root.setAttribute("data-theme-mode", mode);
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#ffffff");
+            if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#f7f5f2");
         })();
     </script>
     <link rel="stylesheet" href="styles.css">
@@ -339,7 +339,7 @@
                 var dark = mode === "dark" || (mode === "system" && mq.matches);
                 root.setAttribute("data-theme", dark ? "dark" : "light");
                 root.setAttribute("data-theme-mode", mode);
-                if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#ffffff");
+                if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#f7f5f2");
                 if (btn) {
                     btn.setAttribute("data-mode", mode);
                     btn.setAttribute("aria-label", "Theme: " + mode);

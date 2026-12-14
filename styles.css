@@ -1,19 +1,19 @@
 /* ============================================
    Carlos Sánchez Arribas — Personal Landing
-   Brand: white / black / signal orange #FF5C00
+   Brand: warm off-white / black / mocha #5a3025
    ============================================ */
 
 :root {
-    --bg: #ffffff;
+    --bg: #f7f5f2;
     --fg: #111111;
     --text: #3d3d3d;
     --muted: #6f6f6f;
-    --accent: #ff5c00;
-    /* Same hue, dark enough to pass 4.5:1 as small text on white (4.7:1).
-       --accent stays for large type, borders, the logo and decoration. */
-    --accent-text: #cc4600;
+    --accent: #5a3025;
+    /* Same hue used for large type, borders and decoration.
+       --accent-text matches for small text; both pass 4.5:1 on #f7f5f2. */
+    --accent-text: #5a3025;
     --border: #e8e8e8;
-    --header-bg: rgba(255, 255, 255, 0.85);
+    --header-bg: rgba(247, 245, 242, 0.85);
     --logo-bg: transparent;
     --max-width: 42rem;
     --mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
@@ -33,7 +33,8 @@
     --muted: #9a9a9a;
     --border: #262626;
     --header-bg: rgba(15, 15, 15, 0.85);
-    --accent-text: #ff5c00;
+    --accent: #d7a18d;
+    --accent-text: #d7a18d;
     color-scheme: dark;
 }
 
@@ -61,6 +62,10 @@ body {
 ::selection {
     background-color: var(--accent);
     color: #ffffff;
+}
+
+:root[data-theme="dark"] ::selection {
+    color: #111111;
 }
 
 a {

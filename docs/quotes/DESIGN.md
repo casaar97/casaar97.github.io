@@ -5,8 +5,8 @@ This document sets the visual rules, layout, component inventory and states for 
 ## 1. Brand Source and Real References
 
 - **`styles.css` (Main Page — Brand Source of Truth):**
-  - **Light palette (`:root`, `color.light`):** background `#ffffff` (`bg`), foreground `#111111` (`fg`), text `#3d3d3d` (`text`), muted `#6f6f6f` (`muted`), accent `#ff5c00` (`accent`), accessible small accent text `#cc4600` (`accentText`, 4.7:1 on `#ffffff`), border `#e8e8e8` (`border`), header background `rgba(255, 255, 255, 0.85)` (`headerBg`), selection text `#ffffff` (`selectionText`).
-  - **Dark palette (`:root[data-theme="dark"]` / `@media (prefers-color-scheme: dark)`, `color.dark`):** background `#0f0f0f` (`bg`), foreground `#f2f2f2` (`fg`), text `#c6c6c6` (`text`), muted `#9a9a9a` (`muted`), accent `#ff5c00` (`accent`), small accent text `#ff5c00` (`accentText`, 6.2:1 on `#0f0f0f`), border `#262626` (`border`), header background `rgba(15, 15, 15, 0.85)` (`headerBg`), selection text `#ffffff` (`selectionText`).
+  - **Light palette (`:root`, `color.light`):** background `#f7f5f2` (`bg`), foreground `#111111` (`fg`), text `#3d3d3d` (`text`), muted `#6f6f6f` (`muted`), accent `#5a3025` (`accent`), accent text `#5a3025` (`accentText`), border `#e8e8e8` (`border`), header background `rgba(247, 245, 242, 0.85)` (`headerBg`), selection text `#ffffff` (`selectionText`).
+  - **Dark palette (`:root[data-theme="dark"]` / `@media (prefers-color-scheme: dark)`, `color.dark`):** background `#0f0f0f` (`bg`), foreground `#f2f2f2` (`fg`), text `#c6c6c6` (`text`), muted `#9a9a9a` (`muted`), accent `#d7a18d` (`accent`), accent text `#d7a18d` (`accentText`), border `#262626` (`border`), header background `rgba(15, 15, 15, 0.85)` (`headerBg`), selection text `#111111` (`selectionText`).
   - **Six-step type scale (`font.size`):** `meta` (`0.8125rem`), `sm` (`0.9375rem`), `body` (`1rem`), `entry` (`1.0625rem`), `section` (`1.35rem`), `display` (`clamp(2.25rem, 6vw, 3.5rem)`).
   - **Font families and weights (`font.family`, `font.weight`):** Inter (`sans`) loaded from Google Fonts with the same link as `index.html` (`wght@400;500;600;700`, per `SPEC.md` CA-27) and monospace (`mono`). The CSS uses only `400` (`regular`), `500` (`medium`) and `600` (`semibold`).
   - **Focus and reduced motion:** Keyboard focus ring (`size.focusWidth` solid `accent`, `size.focusOffset` offset, `radius.focus`) and transition reset under `prefers-reduced-motion: reduce`.
@@ -52,7 +52,7 @@ Do not add components outside this list:
 Each card is a `<figure>` flex column (`display: flex; flex-direction: column; justify-content: space-between`) so that short quotes and long quotes share the row height while anchoring the attribution to the bottom of the card without leaving an empty hole above the border.
 
 - **Container (`<figure>`):**
-  - Background: `bg` (`#ffffff` in light, `#0f0f0f` in dark).
+  - Background: `bg` (`#f7f5f2` in light, `#0f0f0f` in dark).
   - Border: `size.borderWidth` (`1px`) solid `border` (`#e8e8e8` in light, `#262626` in dark).
   - Radius: `radius.card` (`8px`).
   - Padding: `1.25rem 1.5rem` (`space.cardPadDesktopY`, `space.cardPadDesktopX`) at `>= 600px`; `1rem 1.25rem` (`space.cardPadMobileY`, `space.cardPadMobileX`) below `600px`.
@@ -63,7 +63,7 @@ Each card is a `<figure>` flex column (`display: flex; flex-direction: column; j
   - Font weight: `font.weight.regular` (`400`). Upright (`font-style: normal`).
   - Line height: `font.lineHeight.body` (`1.65`).
   - Letter spacing: `font.letterSpacing.tight` (`-0.01em`).
-  - Color: `fg` (`#111111` on `#ffffff` = 18.9:1; `#f2f2f2` on `#0f0f0f` = 17.1:1).
+  - Color: `fg` (`#111111` on `#f7f5f2`; `#f2f2f2` on `#0f0f0f`).
   - Reset default browser margins (`margin: 0`).
 - **Secondary Element — Attribution (`<figcaption>`):**
   - Pushed to the card bottom via flex layout (`margin-top: auto`), separated from the quote by a top border (`1px solid` `border`) and top padding `0.75rem` (`space.attributionTop`).
@@ -74,14 +74,14 @@ Each card is a `<figure>` flex column (`display: flex; flex-direction: column; j
     - Text transform: `uppercase`.
     - Letter spacing: `font.letterSpacing.label` (`0.08em`).
     - Line height: `font.lineHeight.section` (`1.2`).
-    - Color: `accentText` (`#cc4600` in light = 4.7:1 on `#ffffff`; `#ff5c00` in dark = 6.2:1 on `#0f0f0f`, both passing WCAG AA 4.5:1 for small text).
+    - Color: `accentText` (`#5a3025` in light; `#d7a18d` in dark, both passing WCAG AA 4.5:1 for small text).
   - **Optional Source (`<cite>` inside `<figcaption>`):**
     - Rendered on a new line below the author (`display: block; margin-top: 0.25rem` / `space.sourceTop`, `font-style: normal`).
     - Font family: `font.family.mono`.
     - Font size: `font.size.meta` (`0.8125rem` / `13px`).
     - Font weight: `font.weight.regular` (`400`).
     - Letter spacing: `font.letterSpacing.mono` (`0.02em`).
-    - Color: `muted` (`#6f6f6f` in light = 5.0:1; `#9a9a9a` in dark = 6.8:1).
+    - Color: `muted` (`#6f6f6f` in light; `#9a9a9a` in dark).
     - When a quote has no source, omit the `<cite>` element completely so no empty line or extra margin appears.
 
 ## 6. Four States of the Quote Card
@@ -90,11 +90,11 @@ Each card is a `<figure>` flex column (`display: flex; flex-direction: column; j
    - Background `bg`, border `1px solid` `border`, radius `8px` (`radius.card`), no box-shadow.
    - Quote text in `fg`, author in `accentText`, optional source in `muted`.
 2. **Hover:**
-   - Border color transitions to `accent` (`#ff5c00`) over `0.2s ease` (`motion.duration`, `motion.easing`).
+   - Border color transitions to `accent` (`#5a3025`) over `0.2s ease` (`motion.duration`, `motion.easing`).
    - Background stays `bg`. No card lift, no transform, no drop shadow.
    - When `prefers-reduced-motion: reduce` is active, `transition: none` applies.
 3. **Focus-visible:**
-   - The navigation back link shows a `2px solid` `accent` (`#ff5c00`) outline with `3px` offset (`size.focusWidth`, `size.focusOffset`, `radius.focus`) on `:focus-visible`, and its color changes to `accentText` on hover. It is the only focusable element on the page.
+   - The navigation back link shows a `2px solid` `accent` (`#5a3025`) outline with `3px` offset (`size.focusWidth`, `size.focusOffset`, `radius.focus`) on `:focus-visible`, and its color changes to `accentText` on hover. It is the only focusable element on the page.
 4. **Long Quote:**
    - The card expands vertically with the text; `<blockquote>` never truncates, never uses `line-clamp`, and never scrolls internally.
    - Sibling cards in the same grid row stretch to match the tallest card's height (`align-items: stretch`).
@@ -107,5 +107,5 @@ Each card is a `<figure>` flex column (`display: flex; flex-direction: column; j
 - **No decorative quotation marks:** Do not add background `“` glyphs, pseudo-element quote marks, icons or avatars.
 - **No shadows or hover lifts:** Do not add `box-shadow` or `transform: translateY(...)` on cards.
 - **No truncation or fixed card heights:** Never clip quote text with `overflow: hidden`, ellipsis or fixed pixel heights.
-- **No low-contrast orange on small text in light mode:** Never use `#ff5c00` (3.1:1 on `#ffffff`) for small text in light mode; always use `accentText` (`#cc4600` in light, `#ff5c00` in dark).
+- **No low-contrast accent on small text in light mode:** Never use a light accent shade for small text in light mode; always use `accentText` (`#5a3025` in light, `#d7a18d` in dark).
 - **No JavaScript, theme toggle button, filters, tags, search bars, copy buttons or share actions.**

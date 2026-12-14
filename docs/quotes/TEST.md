@@ -31,9 +31,9 @@
 | CA-16 | PASS | “← casaar97” links to `/`. | Read the rendered link text and `href`. |
 | CA-17 | PASS | Navigation contains the `CITAS` badge. | Inspect `.quotes-badge` inside the navigation. |
 | CA-18 | PASS | Visible copy outside quote, author and source text is Spanish, including the navigation, heading, subtitle, stats and footer. | Review rendered page text while excluding quote and attribution elements. |
-| CA-19 | PASS | Light ratios: body 18.88:1, author 4.73:1, source 5.02:1. Dark ratios: body 17.12:1, author 6.19:1, source 6.81:1. | Emulate light and dark color schemes. Read rendered foreground and card/background colors, then calculate WCAG ratios. |
-| CA-20 | PASS | `h1` is 56 px. Contrast is 18.88:1 in light mode and 17.12:1 in dark mode. | Emulate both color schemes; read rendered heading size and colors, then calculate the contrast ratio. |
-| CA-21 | PASS | The page's only link receives a solid 2 px `rgb(255, 92, 0)` outline with a 3 px offset on focus. | Press Tab in Chromium and inspect the focused link's computed outline. |
+| CA-19 | PASS | Light ratios: body 17.35:1, author 10.24:1, source 4.62:1. Dark ratios: body 17.12:1, author 8.55:1, source 6.81:1. | Emulate light and dark color schemes. Read rendered foreground and card/background colors, then calculate WCAG ratios. |
+| CA-20 | PASS | `h1` is 56 px. Contrast is 17.35:1 in light mode and 17.12:1 in dark mode. | Emulate both color schemes; read rendered heading size and colors, then calculate the contrast ratio. |
+| CA-21 | PASS | The page's only link receives a solid 2 px `rgb(90, 48, 37)` outline with a 3 px offset on focus. | Press Tab in Chromium and inspect the focused link's computed outline. |
 | CA-22 | PASS | Tab reaches the only focusable control, “← casaar97”, in reading order. | Press Tab from page load and inspect the active element and all tabbable elements. |
 | CA-23 | PASS | With reduced motion enabled, link and card transition duration is `0s`; no animation is active. | Emulate `prefers-reduced-motion: reduce` and inspect computed transitions and animations. |
 | CA-24 | PASS | With JavaScript disabled, all 9 quote cards render; the heading, subtitle and “9 citas” stats also appear. The page has 0 script elements. | Open the page in a JavaScript-disabled Playwright context and inspect cards and page copy. |

@@ -1,17 +1,17 @@
 /* ============================================
    Quotes Page — Carlos Sánchez
-   Brand: white / black / signal orange #FF5C00
+   Brand: warm off-white / black / mocha #5a3025
    All values from docs/quotes/tokens.json.
    ============================================ */
 
 /* ---------- Theme tokens (light) ---------- */
 
 :root {
-    --bg: #ffffff;
+    --bg: #f7f5f2;
     --fg: #111111;
     --muted: #6f6f6f;
-    --accent: #ff5c00;
-    --accent-text: #cc4600;
+    --accent: #5a3025;
+    --accent-text: #5a3025;
     --border: #e8e8e8;
     --selection-text: #ffffff;
     color-scheme: light;
@@ -24,8 +24,10 @@
         --bg: #0f0f0f;
         --fg: #f2f2f2;
         --muted: #9a9a9a;
-        --accent-text: #ff5c00;
+        --accent: #d7a18d;
+        --accent-text: #d7a18d;
         --border: #262626;
+        --selection-text: #111111;
         color-scheme: dark;
     }
 }
