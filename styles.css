@@ -27,12 +27,12 @@
 }
 
 :root[data-theme="dark"] {
-    --bg: #5a3025;
-    --fg: #f7f5f2;
-    --text: #f7f5f2;
-    --muted: #d9ccc2;
-    --border: #8a6552;
-    --header-bg: rgba(90, 48, 37, 0.85);
+    --bg: #0f0f0f;
+    --fg: #f2f2f2;
+    --text: #c6c6c6;
+    --muted: #9a9a9a;
+    --border: #262626;
+    --header-bg: rgba(15, 15, 15, 0.85);
     --accent: #d7a18d;
     --accent-text: #d7a18d;
     color-scheme: dark;
