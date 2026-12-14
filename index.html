@@ -36,7 +36,7 @@
             root.setAttribute("data-theme", dark ? "dark" : "light");
             root.setAttribute("data-theme-mode", mode);
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#f7f5f2");
+            if (meta) meta.setAttribute("content", dark ? "#5a3025" : "#f7f5f2");
         })();
     </script>
     <link rel="stylesheet" href="styles.css">
@@ -339,7 +339,7 @@
                 var dark = mode === "dark" || (mode === "system" && mq.matches);
                 root.setAttribute("data-theme", dark ? "dark" : "light");
                 root.setAttribute("data-theme-mode", mode);
-                if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#f7f5f2");
+                if (meta) meta.setAttribute("content", dark ? "#5a3025" : "#f7f5f2");
                 if (btn) {
                     btn.setAttribute("data-mode", mode);
                     btn.setAttribute("aria-label", "Theme: " + mode);
