@@ -387,6 +387,14 @@ section {
     border-bottom-color: var(--accent);
 }
 
+.entry-location {
+    display: block;
+    font-size: var(--fs-meta);
+    font-weight: 400;
+    line-height: 1.4;
+    margin-top: 0.15rem;
+}
+
 .entry-description {
     font-size: var(--fs-sm);
     color: var(--text);
