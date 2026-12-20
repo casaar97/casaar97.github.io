@@ -1,39 +1,249 @@
-/* CV page additions. Tokens and base layout live in ../styles.css. */
+/* CV page: a document layout that mirrors the one-page PDF. */
 
-.cv-hero {
-    padding: 4.5rem 0 3rem;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-.cv-actions {
+:root {
+    --ink: #111111;
+    --muted: #404040;
+    --soft: #595959;
+    --rule: #a6a6a6;
+    --bg: #eceae7;
+    --paper: #ffffff;
+    --link: #5a3025;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+/* Top bar: navigation and downloads, outside the paper sheet. */
+.toolbar {
+    max-width: 21cm;
+    margin: 0 auto;
+    padding: 0.9rem 1rem 0;
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    gap: 0.9rem 1.75rem;
+    gap: 0.5rem 1.25rem;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.85rem;
 }
 
-.cv-summary p {
-    color: var(--text);
+.toolbar a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.toolbar a:hover {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+.toolbar .group {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.toolbar .lang {
+    display: inline-flex;
+    gap: 0.35rem;
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+.toolbar .lang a[aria-current="true"] {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.toolbar .sep {
+    color: #b9b5b0;
+}
+
+/* The sheet: A4 width, white paper, same margins as the PDF. */
+.sheet {
+    max-width: 21cm;
+    margin: 0.6rem auto 2rem;
+    padding: 1.9cm 2cm 1.8cm;
+    background: var(--paper);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.cv-head h1 {
+    font-size: 2.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0 0 0.35rem;
+}
+
+.cv-role {
+    font-size: 1.3rem;
+    color: var(--muted);
+    margin: 0 0 0.7rem;
+}
+
+.cv-contact {
+    font-size: 0.95rem;
+    color: var(--muted);
     margin: 0;
 }
 
-.cv-bullets {
-    margin: 0.6rem 0 0;
+.cv-contact a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cv-contact a:hover {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+section {
+    margin-top: 1.5rem;
+}
+
+h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0 0 0.55rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.summary {
+    margin: 0;
+}
+
+.skill {
+    margin: 0 0 0.15rem;
+    font-size: 0.98rem;
+}
+
+.job {
+    margin-top: 0.95rem;
+}
+
+.job:first-of-type {
+    margin-top: 0;
+}
+
+.job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.job-head h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.dates {
+    color: var(--muted);
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.company {
+    font-style: italic;
+    color: var(--soft);
+    margin: 0.05rem 0 0.3rem;
+    font-size: 0.95rem;
+}
+
+ul {
+    margin: 0;
     padding-left: 1.15rem;
-    font-size: var(--fs-sm);
-    color: var(--text);
 }
 
-.cv-bullets li {
-    margin: 0.15rem 0;
-    padding-left: 0.15rem;
+li {
+    margin: 0 0 0.12rem;
 }
 
-.cv-bullets li::marker {
-    color: var(--accent-text);
+.edu {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0 0 0.45rem;
+    font-size: 0.98rem;
 }
 
-@media (max-width: 600px) {
-    .cv-hero {
-        padding: 3.5rem 0 2.5rem;
+.edu:last-child {
+    margin-bottom: 0;
+}
+
+.langs {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    body {
+        background: var(--paper);
+    }
+
+    .toolbar {
+        padding: 0.8rem 1.25rem 0;
+    }
+
+    .sheet {
+        margin: 0.4rem 0 0;
+        padding: 1.5rem 1.25rem 1.8rem;
+        box-shadow: none;
+    }
+
+    .cv-head h1 {
+        font-size: 1.7rem;
+    }
+
+    .job-head {
+        flex-direction: column;
+        gap: 0.1rem;
+    }
+
+    .edu {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 1.5cm 2cm;
+    }
+
+    body {
+        background: var(--paper);
+    }
+
+    .toolbar {
+        display: none;
+    }
+
+    .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
     }
 }
