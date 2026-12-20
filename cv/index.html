@@ -35,7 +35,7 @@
                 <span class="sep">|</span>
                 <a href="/cv/es/">ES</a>
             </span>
-            <a href="Carlos_Sanchez_Arribas_CV_Data_Engineer_Prima.pdf" download title="Download PDF">PDF &darr;</a>
+            <a href="Carlos_Sanchez_Arribas_CV_Data_Engineer_Prima.pdf" download="Carlos_Sanchez_Arribas_CV_Data_Engineer_Prima.pdf" title="Download PDF">Download PDF &darr;</a>
         </div>
     </nav>
 
@@ -133,6 +133,34 @@
             <p class="langs">Spanish (native) &nbsp;|&nbsp; English (C1, Cambridge)</p>
         </section>
     </main>
+    <script>
+        (function () {
+            var links = document.querySelectorAll("a[download]");
+            Array.prototype.forEach.call(links, function (link) {
+                link.addEventListener("click", function (event) {
+                    if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+                    event.preventDefault();
+                    var name = link.getAttribute("download") || "cv.pdf";
+                    fetch(link.href)
+                        .then(function (response) {
+                            if (!response.ok) throw new Error(response.status);
+                            return response.blob();
+                        })
+                        .then(function (blob) {
+                            var url = URL.createObjectURL(blob);
+                            var a = document.createElement("a");
+                            a.href = url;
+                            a.download = name;
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                        })
+                        .catch(function () { window.location.href = link.href; });
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
