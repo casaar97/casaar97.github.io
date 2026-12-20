@@ -3,9 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="theme-color" content="#f7f5f2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="CV of Carlos Sánchez Arribas — Data Engineer based in Madrid, Spain.">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://casaar97.github.io/cv/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Carlos Sánchez Arribas">
@@ -13,33 +13,13 @@
     <meta property="og:description" content="Data Engineer in Madrid. Data platforms, analytics engineering and feature stores.">
     <meta property="og:url" content="https://casaar97.github.io/cv/">
     <meta property="og:image" content="https://casaar97.github.io/og.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Carlos Sánchez Arribas — Data Engineer">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="es_ES">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="CV — Carlos Sánchez Arribas">
-    <meta name="twitter:description" content="Data Engineer in Madrid. Data platforms, analytics engineering and feature stores.">
-    <meta name="twitter:image" content="https://casaar97.github.io/og.png">
     <title>CV — Carlos Sánchez Arribas</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235a3025'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-            var mode = get("theme") || "system";
-            var dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-            var root = document.documentElement;
-            root.setAttribute("data-theme", dark ? "dark" : "light");
-            root.setAttribute("data-theme-mode", mode);
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#f7f5f2");
-        })();
-    </script>
-    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="cv.css">
     <link rel="alternate" hreflang="en" href="https://casaar97.github.io/cv/">
     <link rel="alternate" hreflang="es" href="https://casaar97.github.io/cv/es/">
@@ -47,319 +27,113 @@
 </head>
 
 <body>
-    <header class="site-header">
-        <nav class="nav">
-            <a href="../" class="nav-brand">Carlos Sánchez Arribas</a>
-            <div class="nav-right">
-                <div class="nav-links">
-                    <a href="https://github.com/casaar97" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://linkedin.com/in/casaar97" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="mailto:infsaarc@gmail.com">Email</a>
-                </div>
-                <div class="lang-switch">
-                    <a href="/cv/" aria-current="true">EN</a>
-                    <span class="sep">|</span>
-                    <a href="/cv/es/">ES</a>
-                </div>
-                <button class="theme-toggle" type="button" data-mode="system" aria-label="Theme: system" title="Theme: system">
-                    <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8"/></svg>
-                    <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-                    <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                </button>
-            </div>
-        </nav>
-    </header>
+    <nav class="toolbar" aria-label="CV">
+        <a href="../">&larr; Home</a>
+        <div class="group">
+            <span class="lang">
+                <a href="/cv/" aria-current="true">EN</a>
+                <span class="sep">|</span>
+                <a href="/cv/es/">ES</a>
+            </span>
+            <a href="Carlos_Sanchez_Arribas_CV_Data_Engineer_Prima.pdf" download title="Download PDF">PDF &darr;</a>
+            <a href="Carlos_Sanchez_Arribas_CV_Data_Engineer_Prima.docx" download title="Download DOCX">DOCX &darr;</a>
+        </div>
+    </nav>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero cv-hero">
-            <p class="hero-eyebrow">Curriculum Vitae</p>
-            <h1>Carlos Sánchez Arribas<span class="accent">.</span></h1>
-            <p class="hero-role">Data Engineer &mdash; Madrid, Spain</p>
-            <div class="cv-actions">
-                <a class="cta-link" href="Carlos_Sanchez_Arribas_CV_Data_Engineer_Prima.pdf" download>Download PDF <span class="arrow">&darr;</span></a>
-                <a class="cta-link" href="Carlos_Sanchez_Arribas_CV_Data_Engineer_Prima.docx" download>Download DOCX <span class="arrow">&darr;</span></a>
-                <a class="cta-link" href="mailto:infsaarc@gmail.com">Get in touch <span class="arrow">&rarr;</span></a>
-            </div>
+    <main class="sheet">
+        <header class="cv-head">
+            <h1>CARLOS SÁNCHEZ ARRIBAS</h1>
+            <p class="cv-role">Data Engineer</p>
+            <p class="cv-contact">Madrid, Spain &nbsp;|&nbsp; <a href="mailto:infsaarc@gmail.com">infsaarc@gmail.com</a> &nbsp;|&nbsp; <a href="https://linkedin.com/in/casaar97">linkedin.com/in/casaar97</a> &nbsp;|&nbsp; <a href="https://casaar97.github.io">casaar97.github.io</a> &nbsp;|&nbsp; <a href="https://github.com/casaar97">github.com/casaar97</a></p>
+        </header>
+
+        <section aria-labelledby="summary">
+            <h2 id="summary">Summary</h2>
+            <p class="summary">Data Engineer with 5+ years of experience across data platforms and data analytics
+                engineering. At Cabify I am a platform data engineer: I build the data platform, work closely with
+                engineering teams that need data, and support them as a data analytics engineer. Before that, data
+                engineer at Quantexa and data analytics engineer at The Workshop. Strong in Python and SQL, with
+                hands-on Spark, Kafka, Airflow and Terraform.</p>
         </section>
 
-        <!-- Summary Section -->
-        <section class="about cv-summary">
-            <h2 class="section-title"><span class="section-number">01</span>Summary</h2>
-            <div class="about-content">
-                <p>Data Engineer with 5+ years of experience across data platforms and data analytics engineering.
-                    At Cabify I am a platform data engineer: I build the data platform, work closely with engineering
-                    teams that need data, and support them as a data analytics engineer. Before that, data engineer at
-                    Quantexa and data analytics engineer at The Workshop. Strong in Python and SQL, with hands-on
-                    Spark, Kafka, Airflow and Terraform.</p>
-            </div>
+        <section aria-labelledby="skills">
+            <h2 id="skills">Core skills</h2>
+            <p class="skill"><strong>Programming languages:</strong> Python, Go, Java</p>
+            <p class="skill"><strong>Data engineering:</strong> SQL, Apache Spark, Apache Kafka, streaming and batch
+                processing, ETL/ELT pipelines, Apache Airflow, Argo Workflows, GCP Dataflow, data modelling, data
+                warehousing, data quality</p>
+            <p class="skill"><strong>Cloud:</strong> Amazon Web Services (AWS), Google Cloud Platform (GCP)</p>
+            <p class="skill"><strong>Data stores:</strong> PostgreSQL, Amazon Redshift, BigQuery, MongoDB, Bigtable</p>
+            <p class="skill"><strong>MLOps:</strong> MLflow, Feast (feature store), scikit-learn, pandas, NumPy</p>
+            <p class="skill"><strong>DevOps:</strong> Kubernetes, Helm, Argo CD, Terraform (IaC), CI/CD (GitLab)</p>
+            <p class="skill"><strong>Software engineering:</strong> Git, Docker, TDD, pytest</p>
         </section>
 
-        <!-- Experience Section -->
-        <section class="experience">
-            <h2 class="section-title"><span class="section-number">02</span>Experience</h2>
-            <div class="entry-list">
-                <article class="entry">
-                    <div class="entry-body">
-                        <div class="entry-role">
-                            <div class="entry-header">
-                                <h3>Data Engineer, Platform</h3>
-                                <span class="date">2025 &mdash; Present</span>
-                            </div>
-                            <p class="entry-subtitle"><a href="https://www.cabify.com" target="_blank" rel="noopener noreferrer">Cabify</a>, Madrid, Spain</p>
-                            <ul class="cv-bullets">
-                                <li>Work as a Data Engineer on the platform team: build the data platform and work closely with engineering teams that need data.</li>
-                                <li>Act as a data analytics engineer, supporting those teams with trusted datasets.</li>
-                                <li>Built a feature store for engineering teams.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="entry-company">
-                        <a class="entry-logo-link" href="https://www.cabify.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo" src="../assets/logos/cabify.svg" alt="" width="40" height="40"></a>
-                    </div>
-                </article>
-                <article class="entry">
-                    <div class="entry-body">
-                        <div class="entry-role">
-                            <div class="entry-header">
-                                <h3>Senior Data Engineer</h3>
-                                <span class="date">2025</span>
-                            </div>
-                            <p class="entry-subtitle"><a href="https://www.quantexa.com" target="_blank" rel="noopener noreferrer">Quantexa</a>, Madrid, Spain</p>
-                            <ul class="cv-bullets">
-                                <li>Team lead of one of the teams responsible for developing QCloud AML, Quantexa's SaaS solution for mid-sized banks.</li>
-                                <li>Designed and built data processing and scoring solutions on Quantexa's entity resolution platform as a Certified Scoring Engineer.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="entry-company">
-                        <a class="entry-logo-link" href="https://www.quantexa.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo logo-invert" src="../assets/logos/quantexa.png" alt="" width="40" height="40"></a>
-                    </div>
-                </article>
-                <article class="entry">
-                    <div class="entry-body">
-                        <div class="entry-role">
-                            <div class="entry-header">
-                                <h3>Data Software Engineer</h3>
-                                <span class="date">2024 &mdash; 2025</span>
-                            </div>
-                            <p class="entry-subtitle"><a href="https://www.theworkshop.com" target="_blank" rel="noopener noreferrer">The Workshop</a>, Madrid, Spain</p>
-                            <ul class="cv-bullets">
-                                <li>Led the data team, building and optimising pipelines that delivered high-quality datasets to the analysts.</li>
-                                <li>Owned pipelines from source ingestion to the curated datasets used in analysis.</li>
-                            </ul>
-                        </div>
-                        <div class="entry-role">
-                            <div class="entry-header">
-                                <h3>Data Analytics Engineer</h3>
-                                <span class="date">2023 &mdash; 2024</span>
-                            </div>
-                            <ul class="cv-bullets">
-                                <li>Provided and maintained trusted datasets for the analytics team, acting as the bridge between new or unstructured data sources and the analysts.</li>
-                                <li>Interviewed candidates to join the team.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="entry-company">
-                        <a class="entry-logo-link" href="https://www.theworkshop.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo logo-invert" src="../assets/logos/workshop-mark.svg" alt="" width="40" height="40"></a>
-                    </div>
-                </article>
-            </div>
+        <section aria-labelledby="experience">
+            <h2 id="experience">Experience</h2>
+
+            <article class="job">
+                <div class="job-head">
+                    <h3>Data Engineer, Platform</h3>
+                    <span class="dates">2025 &ndash; Present</span>
+                </div>
+                <p class="company">Cabify, Madrid, Spain</p>
+                <ul>
+                    <li>Work as a Data Engineer on the platform team: build the data platform and work closely with engineering teams that need data.</li>
+                    <li>Act as a data analytics engineer, supporting those teams with trusted datasets.</li>
+                    <li>Built a feature store for engineering teams.</li>
+                </ul>
+            </article>
+
+            <article class="job">
+                <div class="job-head">
+                    <h3>Senior Data Engineer</h3>
+                    <span class="dates">2025</span>
+                </div>
+                <p class="company">Quantexa, Madrid, Spain</p>
+                <ul>
+                    <li>Team lead of one of the teams responsible for developing QCloud AML, Quantexa's SaaS solution for mid-sized banks.</li>
+                    <li>Designed and built data processing and scoring solutions on Quantexa's entity resolution platform as a Certified Scoring Engineer.</li>
+                </ul>
+            </article>
+
+            <article class="job">
+                <div class="job-head">
+                    <h3>Data Software Engineer</h3>
+                    <span class="dates">2024 &ndash; 2025</span>
+                </div>
+                <p class="company">The Workshop, Madrid, Spain</p>
+                <ul>
+                    <li>Led the data team, building and optimising pipelines that delivered high-quality datasets to the analysts.</li>
+                    <li>Owned pipelines from source ingestion to the curated datasets used in analysis.</li>
+                </ul>
+            </article>
+
+            <article class="job">
+                <div class="job-head">
+                    <h3>Data Analytics Engineer</h3>
+                    <span class="dates">2023 &ndash; 2024</span>
+                </div>
+                <p class="company">The Workshop, Madrid, Spain</p>
+                <ul>
+                    <li>Provided and maintained trusted datasets for the analytics team, acting as the bridge between new or unstructured data sources and the analysts.</li>
+                    <li>Interviewed candidates to join the team.</li>
+                </ul>
+            </article>
         </section>
 
-        <!-- Education Section -->
-        <section class="education">
-            <h2 class="section-title"><span class="section-number">03</span>Education</h2>
-            <div class="entry-list">
-                <article class="entry">
-                    <div class="entry-body">
-                        <div class="entry-header">
-                            <h3>Master's Degree, Big Data Analytics</h3>
-                            <span class="date">2020 &mdash; 2022</span>
-                        </div>
-                        <p class="entry-subtitle"><a href="https://www.uma.es" target="_blank" rel="noopener noreferrer">Universidad de Málaga</a></p>
-                    </div>
-                    <div class="entry-company">
-                        <a class="entry-logo-link" href="https://www.uma.es" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo" src="../assets/logos/uma.png" alt="" width="40" height="40"></a>
-                    </div>
-                </article>
-                <article class="entry">
-                    <div class="entry-body">
-                        <div class="entry-header">
-                            <h3>Bachelor's Degree, Computer Science</h3>
-                            <span class="date">2015 &mdash; 2020</span>
-                        </div>
-                        <p class="entry-subtitle"><a href="https://www.uco.es" target="_blank" rel="noopener noreferrer">Universidad de Córdoba</a></p>
-                    </div>
-                    <div class="entry-company">
-                        <a class="entry-logo-link" href="https://www.uco.es" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo" src="../assets/logos/uco.png" alt="" width="40" height="40"></a>
-                    </div>
-                </article>
-                <article class="entry">
-                    <div class="entry-body">
-                        <div class="entry-header">
-                            <h3>Erasmus Exchange, Computer Science</h3>
-                            <span class="date">2017 &mdash; 2018</span>
-                        </div>
-                        <p class="entry-subtitle"><a href="https://www.uni-lj.si" target="_blank" rel="noopener noreferrer">University of Ljubljana</a></p>
-                    </div>
-                    <div class="entry-company">
-                        <a class="entry-logo-link" href="https://www.uni-lj.si" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img class="company-logo" src="../assets/logos/ljubljana.svg" alt="" width="40" height="40"></a>
-                    </div>
-                </article>
-            </div>
+        <section aria-labelledby="education">
+            <h2 id="education">Education</h2>
+            <p class="edu"><span><strong>Master's Degree, Big Data Analytics</strong>, Universidad de Málaga</span> <span class="dates">2020 &ndash; 2022</span></p>
+            <p class="edu"><span><strong>Bachelor's Degree, Computer Science</strong>, Universidad de Córdoba</span> <span class="dates">2015 &ndash; 2020</span></p>
+            <p class="edu"><span><strong>Erasmus Exchange, Computer Science</strong>, University of Ljubljana</span> <span class="dates">2017 &ndash; 2018</span></p>
         </section>
 
-        <!-- Skills Section -->
-        <section class="skills">
-            <h2 class="section-title"><span class="section-number">04</span>Skills</h2>
-            <div class="skill-list">
-                <div class="skill-row">
-                    <h3>Programming languages</h3>
-                    <ul>
-                        <li>Python</li>
-                        <li>Go</li>
-                        <li>Java</li>
-                        <li>SQL</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Data engineering</h3>
-                    <ul>
-                        <li>Apache Spark</li>
-                        <li>Apache Kafka</li>
-                        <li>Streaming and batch processing</li>
-                        <li>ETL/ELT pipelines</li>
-                        <li>Apache Airflow</li>
-                        <li>Argo Workflows</li>
-                        <li>GCP Dataflow</li>
-                        <li>Data modelling</li>
-                        <li>Data warehousing</li>
-                        <li>Data quality</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Cloud</h3>
-                    <ul>
-                        <li>Amazon Web Services (AWS)</li>
-                        <li>Google Cloud Platform (GCP)</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Data stores</h3>
-                    <ul>
-                        <li>PostgreSQL</li>
-                        <li>Amazon Redshift</li>
-                        <li>BigQuery</li>
-                        <li>MongoDB</li>
-                        <li>Bigtable</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>MLOps</h3>
-                    <ul>
-                        <li>MLflow</li>
-                        <li>Feast (feature store)</li>
-                        <li>scikit-learn</li>
-                        <li>pandas</li>
-                        <li>NumPy</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>DevOps</h3>
-                    <ul>
-                        <li>Kubernetes</li>
-                        <li>Helm</li>
-                        <li>Argo CD</li>
-                        <li>Terraform (IaC)</li>
-                        <li>CI/CD (GitLab)</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Software engineering</h3>
-                    <ul>
-                        <li>Git</li>
-                        <li>Docker</li>
-                        <li>TDD</li>
-                        <li>pytest</li>
-                    </ul>
-                </div>
-                <div class="skill-row">
-                    <h3>Spoken languages</h3>
-                    <ul>
-                        <li>Spanish (native)</li>
-                        <li>English (C1, Cambridge)</li>
-                    </ul>
-                </div>
-            </div>
+        <section aria-labelledby="languages">
+            <h2 id="languages">Languages</h2>
+            <p class="langs">Spanish (native) &nbsp;|&nbsp; English (C1, Cambridge)</p>
         </section>
     </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="social-links">
-            <a href="https://github.com/casaar97" target="_blank" rel="noopener noreferrer">
-                <svg class="icon icon-github" viewBox="0 0.3 24 23.41" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                GitHub
-            </a>
-            <a href="https://linkedin.com/in/casaar97" target="_blank" rel="noopener noreferrer">
-                <svg class="icon icon-linkedin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                LinkedIn
-            </a>
-            <a href="https://x.com/casaar97" class="icon-only" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X"><svg class="icon icon-x" viewBox="0 1.15 24 21.69" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-            <a href="https://medium.com/@casaar97" target="_blank" rel="noopener noreferrer">
-                <svg class="icon icon-medium" viewBox="0 5.18 24 13.64" aria-hidden="true" focusable="false"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.87 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75S24 8.83 24 12z"/></svg>
-                Medium
-            </a>
-            <a href="https://casaar97.substack.com" target="_blank" rel="noopener noreferrer">
-                <svg class="icon icon-substack" viewBox="1.46 0 21.08 24" aria-hidden="true" focusable="false"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.539 0H1.46v2.836h21.08V0z"/></svg>
-                Substack
-            </a>
-        </div>
-        <p>&copy; 2026 Carlos Sánchez Arribas</p>
-    </footer>
-    <script>
-        (function () {
-            var root = document.documentElement;
-            var btn = document.querySelector(".theme-toggle");
-            var meta = document.querySelector('meta[name="theme-color"]');
-            var mq = window.matchMedia("(prefers-color-scheme: dark)");
-            var modes = ["system", "light", "dark"];
-            var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-            var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } };
-
-            function apply(mode) {
-                var dark = mode === "dark" || (mode === "system" && mq.matches);
-                root.setAttribute("data-theme", dark ? "dark" : "light");
-                root.setAttribute("data-theme-mode", mode);
-                if (meta) meta.setAttribute("content", dark ? "#0f0f0f" : "#f7f5f2");
-                if (btn) {
-                    btn.setAttribute("data-mode", mode);
-                    btn.setAttribute("aria-label", "Theme: " + mode);
-                    btn.title = "Theme: " + mode;
-                }
-            }
-
-            var saved = get("theme") || "system";
-            if (modes.indexOf(saved) < 0) saved = "system";
-            apply(saved);
-
-            if (btn) {
-                btn.addEventListener("click", function () {
-                    var current = root.getAttribute("data-theme-mode") || "system";
-                    var next = modes[(modes.indexOf(current) + 1) % modes.length];
-                    set("theme", next);
-                    apply(next);
-                });
-            }
-
-            var onSystemChange = function () {
-                if ((root.getAttribute("data-theme-mode") || "system") === "system") apply("system");
-            };
-            if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
-            else if (mq.addListener) mq.addListener(onSystemChange);
-        })();
-    </script>
 </body>
 
 </html>
