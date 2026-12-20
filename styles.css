@@ -371,7 +371,7 @@ section {
     font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--muted);
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.5rem;
 }
 
 .entry-subtitle a {
@@ -385,14 +385,6 @@ section {
 .entry-subtitle a:focus-visible {
     color: var(--accent-text);
     border-bottom-color: var(--accent);
-}
-
-.entry-location {
-    font-size: var(--fs-meta);
-    font-weight: 400;
-    color: var(--muted);
-    line-height: 1.4;
-    margin: 0 0 0.6rem;
 }
 
 .entry-description {
