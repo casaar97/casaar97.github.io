@@ -1,0 +1,39 @@
+/* CV page additions. Tokens and base layout live in ../styles.css. */
+
+.cv-hero {
+    padding: 4.5rem 0 3rem;
+}
+
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.75rem;
+}
+
+.cv-summary p {
+    color: var(--text);
+    margin: 0;
+}
+
+.cv-bullets {
+    margin: 0.6rem 0 0;
+    padding-left: 1.15rem;
+    font-size: var(--fs-sm);
+    color: var(--text);
+}
+
+.cv-bullets li {
+    margin: 0.15rem 0;
+    padding-left: 0.15rem;
+}
+
+.cv-bullets li::marker {
+    color: var(--accent-text);
+}
+
+@media (max-width: 600px) {
+    .cv-hero {
+        padding: 3.5rem 0 2.5rem;
+    }
+}
